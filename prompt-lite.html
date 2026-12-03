@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prompt Lite 2026｜把想法說清楚，再交給 AI</title>
+<style>
+:root{
+  --bg:#f7f7f3;
+  --paper:#fffefb;
+  --ink:#191919;
+  --muted:#6f6f6a;
+  --line:#d9d9d2;
+  --yellow:#f4e7a3;
+  --blue:#dcecf7;
+  --pink:#f3dfE8;
+  --mint:#dfeee5;
+  --orange:#f3d7bd;
+  --red:#9d3d34;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  font-size:18px;
+  line-height:1.65;
+}
+button,input,textarea,select{font:inherit}
+button{touch-action:manipulation}
+.shell{max-width:1040px;margin:auto;padding:0 20px 80px}
+.hero{padding:72px 0 44px;border-bottom:2px solid var(--ink)}
+.brand{font-size:14px;font-weight:800;letter-spacing:.08em;margin-bottom:18px}
+h1{font-size:clamp(44px,7vw,76px);line-height:1.02;letter-spacing:-.045em;margin:0 0 20px;max-width:820px}
+.hero p{font-size:21px;max-width:760px;color:#353531;margin:0}
+.manifesto{
+  margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);background:var(--paper)
+}
+.manifesto div{padding:16px 18px;border-right:1.5px solid var(--ink);font-weight:750}
+.manifesto div:last-child{border-right:none}
+.section{padding:42px 0;border-bottom:1.5px solid var(--ink)}
+.section-head{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:start;margin-bottom:28px}
+.stepno{font-size:14px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:34px;line-height:1.18;margin:0 0 8px;letter-spacing:-.025em}
+.section-head p{margin:0;color:var(--muted);font-size:17px}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mode{
+  min-height:146px;padding:20px;border:1.5px solid var(--ink);background:var(--paper);text-align:left;
+  cursor:pointer;transition:.15s ease;border-radius:10px
+}
+.mode strong{display:block;font-size:22px;margin-bottom:6px}
+.mode span{display:block;color:var(--muted);font-size:15px}
+.mode.active{box-shadow:6px 6px 0 var(--ink);transform:translate(-3px,-3px)}
+.mode[data-mode="idea"].active{background:var(--yellow)}
+.mode[data-mode="image"].active{background:var(--blue)}
+.mode[data-mode="motion"].active{background:var(--pink)}
+.path{display:none}
+.path.show{display:block}
+.band{
+  margin:30px -20px 0;padding:34px 20px 40px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)
+}
+.band.idea{background:var(--yellow)}
+.band.image{background:var(--blue)}
+.band.motion{background:var(--pink)}
+.band h3{font-size:28px;margin:0 0 8px;letter-spacing:-.02em}
+.band p{margin:0;color:#41413d}
+.form-area{padding-top:30px}
+.question{padding:22px 0;border-bottom:1px solid var(--line)}
+.question:last-child{border-bottom:none}
+label{display:block;font-size:20px;font-weight:800;margin-bottom:9px}
+.hint{display:block;color:var(--muted);font-size:14px;font-weight:500;margin-top:4px}
+input[type="text"],textarea,select{
+  width:100%;border:1.5px solid #a9a9a3;background:var(--paper);color:var(--ink);
+  padding:15px 16px;border-radius:8px;outline:none;font-size:18px;
+}
+textarea{min-height:104px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(25,25,25,.09)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.choice-row{display:flex;flex-wrap:wrap;gap:9px}
+.choice{
+  border:1.5px solid var(--ink);background:var(--paper);padding:10px 14px;border-radius:999px;cursor:pointer
+}
+.choice.on{background:var(--ink);color:#fff}
+.checkline{display:flex;align-items:flex-start;gap:10px;margin:10px 0}
+.checkline input{margin-top:6px;width:20px;height:20px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.primary,.secondary{
+  border:1.5px solid var(--ink);padding:13px 18px;border-radius:8px;font-weight:850;cursor:pointer
+}
+.primary{background:var(--ink);color:#fff}
+.secondary{background:var(--paper);color:var(--ink)}
+.notice{
+  margin-top:18px;padding:16px 18px;border-left:5px solid var(--ink);background:#fff;
+  font-size:15px
+}
+.error{color:var(--red);font-size:14px;font-weight:700;margin-top:7px;display:none}
+.error.show{display:block}
+.result-wrap{display:none;padding-top:36px}
+.result-wrap.show{display:block}
+.result-title{font-size:34px;margin:0 0 20px}
+.audit{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.audit-item{padding:14px 16px;border:1.5px solid var(--ink);background:var(--paper);font-size:15px}
+.audit-item.ok{background:var(--mint)}
+.audit-item.warn{background:#fff1cf}
+.result-section{padding:25px 0;border-top:1.5px solid var(--ink)}
+.result-section h3{font-size:22px;margin:0 0 12px}
+.output{
+  white-space:pre-wrap;background:var(--paper);border:1.5px solid var(--ink);padding:18px;border-radius:8px;
+  font-size:16px;line-height:1.7
+}
+.fix-list{margin:0;padding-left:22px}
+.fix-list li{margin:9px 0}
+.small{font-size:14px;color:var(--muted)}
+.inline-note{font-size:14px;background:#fff6db;border-left:4px solid #d09b24;padding:12px 14px;margin-top:12px}
+footer{padding:30px 0 0;color:var(--muted);font-size:14px}
+@media(max-width:760px){
+  body{font-size:17px}.shell{padding:0 16px 60px}.hero{padding-top:44px}
+  h1{font-size:46px}.hero p{font-size:19px}
+  .manifesto{grid-template-columns:1fr}.manifesto div{border-right:none;border-bottom:1.5px solid var(--ink)}.manifesto div:last-child{border-bottom:none}
+  .section-head{grid-template-columns:1fr;gap:4px}.mode-grid{grid-template-columns:1fr}.mode{min-height:auto}
+  .two,.audit{grid-template-columns:1fr}.band{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  label{font-size:19px}input[type="text"],textarea,select{font-size:17px}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="hero">
+  <div class="brand">PROMPT LITE 2026</div>
+  <h1>把想法說清楚，<br>再交給 AI。</h1>
+  <p>不是替你寫一段很長的神 Prompt，而是先把最容易出錯的地方整理好：給誰、要做到什麼、一次只做幾件事、來源到哪裡為止。</p>
+  <div class="manifesto">
+    <div>介面能點就不寫</div>
+    <div>先產初稿再定點修</div>
+    <div>醫療內容嚴守來源</div>
+  </div>
+</header>
+
+<section class="section" id="start">
+  <div class="section-head">
+    <div class="stepno">STEP 01</div>
+    <div><h2>你現在卡在哪一步？</h2><p>選一條路徑。每次只處理一件事，不把整支影片或整份教材一次塞進同一個提示詞。</p></div>
+  </div>
+  <div class="mode-grid">
+    <button type="button" class="mode active" data-mode="idea"><strong>我只有一個想法</strong><span>先把模糊想法整理成可繼續討論的概念包。</span></button>
+    <button type="button" class="mode" data-mode="image"><strong>我要生成一張圖片</strong><span>只處理「按下快門的那一刻」。</span></button>
+    <button type="button" class="mode" data-mode="motion"><strong>我有圖片，想讓它動</strong><span>只描述下一個動作與鏡頭，不重寫整段前情。</span></button>
+  </div>
+</section>
+
+<section id="ideaPath" class="path show">
+  <div class="band idea"><h3>先把「想做什麼」說清楚。</h3><p>這條路徑不直接幫你做圖或做影片，而是整理成一份可以拿去跟 GPT／Gemini 繼續談的概念包。</p></div>
+  <div class="form-area">
+    <div class="question"><label>主題是什麼？</label><input id="ideaTopic" type="text" placeholder="例如：長者防跌、導尿技術複習、給藥安全"><div class="error" id="ideaTopicErr">先補一個主題，AI 才知道要聚焦在哪裡。</div></div>
+    <div class="two">
+      <div class="question"><label>主要給誰？</label><select id="ideaAudience"><option>新進護理師</option><option>一般護理人員</option><option>病人</option><option>病人家屬／照顧者</option><option>跨團隊醫療人員</option><option>其他</option></select></div>
+      <div class="question"><label>最後想做成什麼？</label><select id="ideaOutput"><option>資訊圖表</option><option>短影音</option><option>簡報頁</option><option>檢核表</option><option>SOP步驟</option><option>Q&A</option><option>還不確定</option></select></div>
+    </div>
+    <div class="question"><label>希望對方最後記得／做到什麼？<span class="hint">一句話就好。這比先選畫風更重要。</span></label><textarea id="ideaGoal" placeholder="例如：看完後知道防跌三步，並願意從環境整理開始。"></textarea><div class="error" id="ideaGoalErr">先寫出希望對方最後做到什麼。</div></div>
+    <div class="question"><label>你手上已經有什麼？<span class="hint">可寫來源、SOP、網址、照片；沒有就寫「目前只有概念」。</span></label><textarea id="ideaSource" placeholder="例如：衛福部防跌三步、院內 SOP、病房實務案例"></textarea></div>
+    <div class="question"><label>你目前想到的重點<span class="hint">最多先寫 3 個。太多是提示詞常見的失敗原因。</span></label><textarea id="ideaPoints" placeholder="例如：環境整理／適當輔具／需要協助先呼叫"></textarea></div>
+    <div class="checkline"><input id="ideaMedical" type="checkbox" checked><label for="ideaMedical" style="font-size:16px;font-weight:700;margin:0">這是醫療／健康相關內容，需要限制來源邊界。</label></div>
+    <div class="actions"><button type="button" class="primary" id="buildIdea">整理成概念包</button></div>
+    <div class="notice">錯誤下降關鍵：如果醫療來源還沒準備好，概念可以先整理，但不要讓 AI 自己補醫療建議。</div>
+  </div>
+  <div class="result-wrap" id="ideaResult">
+    <h2 class="result-title">送出前檢查</h2><div class="audit" id="ideaAudit"></div>
+    <div class="result-section"><h3>想法摘要</h3><div class="output" id="ideaSummary"></div></div>
+    <div class="result-section"><h3>第一版提示詞</h3><div class="output" id="ideaPrompt"></div><div class="actions"><button type="button" class="secondary copy-btn" data-target="ideaPrompt">複製提示詞</button></div></div>
+    <div class="result-section"><h3>如果第一版不理想，先修哪裡？</h3><ul class="fix-list" id="ideaFixes"></ul></div>
+  </div>
+</section>
+
+<section id="imagePath" class="path">
+  <div class="band image"><h3>圖片只處理「一個畫面」。</h3><p>不要同時描述整段故事。先決定主角、場景、這一刻發生什麼，再補一致性。</p></div>
+  <div class="form-area">
+    <div class="question"><label>這張圖的主題</label><input id="imgTopic" type="text" placeholder="例如：防跌三步、給藥前身份核對"><div class="error" id="imgTopicErr">請先填主題。</div></div>
+    <div class="question"><label>主角／主要物件</label><textarea id="imgSubject" placeholder="例如：低丸子頭護理師、白色制服與白褲；一位長者坐在床邊"></textarea><div class="error" id="imgSubjectErr">至少要說清楚主要角色或物件。</div></div>
+    <div class="question"><label>場景在哪裡？</label><input id="imgScene" type="text" placeholder="例如：明亮病房、護理站、家中客廳"></div>
+    <div class="question"><label>按下快門的這一刻，正在發生什麼？<span class="hint">不要寫「介紹防跌」，改寫成可看見的動作。</span></label><textarea id="imgMoment" placeholder="例如：護理師指向床邊防跌提醒卡，長者看著卡片點頭"></textarea><div class="error" id="imgMomentErr">請把抽象概念改成一個看得見的畫面動作。</div></div>
+    <div class="two">
+      <div class="question"><label>景別</label><div class="choice-row" data-group="shot"><button type="button" class="choice" data-value="全景">全景</button><button type="button" class="choice on" data-value="中景">中景</button><button type="button" class="choice" data-value="特寫">特寫</button></div></div>
+      <div class="question"><label>畫面感覺</label><div class="choice-row" data-group="imageMood"><button type="button" class="choice on" data-value="清楚、溫暖、生活化">溫暖</button><button type="button" class="choice" data-value="專業、簡潔、乾淨">專業</button><button type="button" class="choice" data-value="輕鬆、親切、有互動感">親切</button></div></div>
+    </div>
+    <div class="question"><label>一定要維持一致的事<span class="hint">用正向描述，不要列一長串「不要」。</span></label><textarea id="imgKeep" placeholder="例如：維持同一位低丸子頭護理師、白色制服與白褲、相同病房空間"></textarea></div>
+    <div class="checkline"><input id="imgMedical" type="checkbox" checked><label for="imgMedical" style="font-size:16px;font-weight:700;margin:0">圖片內若含醫療資訊，只能依我提供的來源，不自行新增。</label></div>
+    <div class="question"><label>已有來源／資料（可選）</label><textarea id="imgSource" placeholder="例如：衛福部衛教內容、院內 SOP、指定圖像素材"></textarea></div>
+    <div class="actions"><button type="button" class="primary" id="buildImage">整理成圖片提示詞</button></div>
+  </div>
+  <div class="result-wrap" id="imageResult">
+    <h2 class="result-title">送出前檢查</h2><div class="audit" id="imageAudit"></div>
+    <div class="result-section"><h3>第一版圖片提示詞</h3><div class="output" id="imagePrompt"></div><div class="actions"><button type="button" class="secondary copy-btn" data-target="imagePrompt">複製提示詞</button></div></div>
+    <div class="result-section"><h3>如果第一張不對，先修哪裡？</h3><ul class="fix-list" id="imageFixes"></ul></div>
+  </div>
+</section>
+
+<section id="motionPath" class="path">
+  <div class="band motion"><h3>讓圖片動，只寫「下一步」。</h3><p>現在的影片模型更能理解動作，但還是最怕一次塞太多事件。這裡先幫你把主體動作、鏡頭、環境與一致性拆開。</p></div>
+  <div class="form-area">
+    <div class="question"><label>接下來唯一最重要的動作</label><textarea id="motAction" placeholder="例如：護理師把防跌提醒卡交給長者，長者伸手接過"></textarea><div class="error" id="motActionErr">先寫一個主要動作；不要把整段劇情一起塞進來。</div></div>
+    <div class="question"><label>鏡頭怎麼看？</label><div class="choice-row" data-group="camera"><button type="button" class="choice on" data-value="固定鏡頭，人物自然動作">固定</button><button type="button" class="choice" data-value="鏡頭緩慢推近，節奏自然穩定">推近</button><button type="button" class="choice" data-value="鏡頭自然跟拍主體移動">跟拍</button><button type="button" class="choice" data-value="鏡頭緩慢平移帶出環境">平移</button></div></div>
+    <div class="question"><label>環境／光影<span class="hint">可選；不需要就留白。</span></label><input id="motEnv" type="text" placeholder="例如：病房柔和日光、背景安靜乾淨"></div>
+    <div class="question"><label>聲音／氛圍<span class="hint">選填。如果後面會進剪映配旁白，可以不寫。</span></label><input id="motSound" type="text" placeholder="例如：環境安靜，只保留輕微腳步聲"></div>
+    <div class="question"><label>正向一致性鎖定</label><textarea id="motKeep" placeholder="例如：全程維持同一位護理師、原本制服、原病房場景與前一段視角"></textarea></div>
+    <div class="actions"><button type="button" class="primary" id="buildMotion">整理成動態提示詞</button></div>
+    <div class="notice">延伸下一鏡時不用把前一段全文重寫。只要：接續前一段＋下一個動作＋鏡頭方向＋一致性鎖定。</div>
+  </div>
+  <div class="result-wrap" id="motionResult">
+    <h2 class="result-title">送出前檢查</h2><div class="audit" id="motionAudit"></div>
+    <div class="result-section"><h3>第一版動態提示詞</h3><div class="output" id="motionPrompt"></div><div class="actions"><button type="button" class="secondary copy-btn" data-target="motionPrompt">複製提示詞</button></div></div>
+    <div class="result-section"><h3>如果影片不對，先修哪裡？</h3><ul class="fix-list" id="motionFixes"></ul></div>
+  </div>
+</section>
+
+<footer>Prompt Lite 2026 · 先降低錯誤，再追求漂亮。</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const modes=[...document.querySelectorAll('.mode')];
+const paths={idea:$('ideaPath'),image:$('imagePath'),motion:$('motionPath')};
+function setMode(mode){
+  modes.forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+  Object.entries(paths).forEach(([k,v])=>v.classList.toggle('show',k===mode));
+  const y=document.getElementById('start').getBoundingClientRect().bottom+window.scrollY+12;
+  window.scrollTo({top:y,behavior:'smooth'});
+}
+modes.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+
+document.querySelectorAll('.choice-row').forEach(group=>{
+  group.addEventListener('click',e=>{
+    const b=e.target.closest('.choice'); if(!b)return;
+    group.querySelectorAll('.choice').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  });
+});
+function choice(group){return document.querySelector('[data-group="'+group+'"] .choice.on')?.dataset.value||''}
+function points(raw){return raw.split(/[\n,，、；;]/).map(s=>s.trim()).filter(Boolean)}
+function showErr(id,on){$(id).classList.toggle('show',on)}
+function auditItem(ok,text){return '<div class="audit-item '+(ok?'ok':'warn')+'">'+(ok?'✓ ':'△ ')+text+'</div>'}
+function reveal(id){const el=$(id);el.classList.add('show');el.scrollIntoView({behavior:'smooth',block:'start'})}
+async function copyTarget(id,btn){
+  try{await navigator.clipboard.writeText($(id).textContent);const old=btn.textContent;btn.textContent='已複製';setTimeout(()=>btn.textContent=old,1200)}
+  catch(e){alert('目前瀏覽器無法自動複製，請長按文字手動複製。')}
+}
+document.querySelectorAll('.copy-btn').forEach(btn=>btn.addEventListener('click',()=>copyTarget(btn.dataset.target,btn)));
+
+$('buildIdea').addEventListener('click',()=>{
+  const topic=$('ideaTopic').value.trim(), goal=$('ideaGoal').value.trim(), src=$('ideaSource').value.trim(), ps=points($('ideaPoints').value), medical=$('ideaMedical').checked;
+  showErr('ideaTopicErr',!topic);showErr('ideaGoalErr',!goal); if(!topic||!goal)return;
+  const audit=[
+    auditItem(true,'主題與受眾已明確'),
+    auditItem(true,'核心目標已寫成「希望對方做到什麼」'),
+    auditItem(ps.length<=3,'核心重點 '+(ps.length<=3?'控制在 3 個內':'超過 3 個，建議再刪減')),
+    auditItem(!medical||!!src, medical?(src?'醫療來源邊界已準備':'醫療內容尚未提供來源；AI 不應自行補醫療建議'):'此任務未啟用醫療來源限制')
+  ].join('');
+  $('ideaAudit').innerHTML=audit;
+  $('ideaSummary').textContent='主題：'+topic+'\n對象：'+$('ideaAudience').value+'\n希望達成：'+goal+'\n預計產出：'+$('ideaOutput').value+'\n目前來源：'+(src||'目前只有概念')+'\n核心重點：'+(ps.length?ps.slice(0,3).join('｜'):'尚未整理');
+  const boundary=medical?'\n醫療／健康內容僅依我提供的來源整理；若來源未提及，請明確標示「來源未說明」，不要自行補充醫療建議。':'';
+  $('ideaPrompt').textContent='請幫我把下面的想法整理成一份可繼續與 AI 討論的「概念包」。\n\n主題：'+topic+'\n對象：'+$('ideaAudience').value+'\n希望最後達成：'+goal+'\n預計產出：'+$('ideaOutput').value+'\n目前資料：'+(src||'目前只有概念')+'\n核心重點：'+(ps.length?ps.slice(0,3).join('、'):'尚未明確')+'\n\n請輸出：\n1. 一句話核心主軸\n2. 3–5 個最值得保留的內容重點\n3. 建議的內容順序\n4. 如果資訊不足，只補問最重要的 1–3 個問題，不要一次問很多題。'+boundary;
+  $('ideaFixes').innerHTML=['如果結果太空泛：把「希望對方最後做到什麼」寫得更具體。','如果內容太多：把核心重點減到 3 個。',medical?'如果 AI 開始補醫療知識：再強化「來源未提及＝來源未說明」。':'如果 AI 發散：補一個更明確的受眾或用途。'].map(x=>'<li>'+x+'</li>').join('');
+  reveal('ideaResult');
+});
+
+$('buildImage').addEventListener('click',()=>{
+  const topic=$('imgTopic').value.trim(), subject=$('imgSubject').value.trim(), moment=$('imgMoment').value.trim(), src=$('imgSource').value.trim(), medical=$('imgMedical').checked;
+  showErr('imgTopicErr',!topic);showErr('imgSubjectErr',!subject);showErr('imgMomentErr',!moment);if(!topic||!subject||!moment)return;
+  const actionCount=(moment.match(/[，、；,;]/g)||[]).length+1;
+  $('imageAudit').innerHTML=[
+    auditItem(true,'主角／物件已明確'),
+    auditItem(true,'已把抽象概念改成看得見的瞬間'),
+    auditItem(actionCount<=2,actionCount<=2?'畫面動作單純':'這一刻可能塞了太多動作，建議刪到 1 個主動作'),
+    auditItem(!medical||!!src,medical?(src?'醫療來源邊界已準備':'若圖片含衛教文字，建議先補來源'):'此圖未啟用醫療來源限制')
+  ].join('');
+  const boundary=medical?'\n若畫面含醫療／健康文字，只能依我提供的來源；來源未提及的內容不要自行新增。':'';
+  $('imagePrompt').textContent='請根據以下需求生成一張教學圖片。\n\n主題：'+topic+'\n主角／主要物件：'+subject+'\n場景：'+($('imgScene').value.trim()||'依主題自然安排')+'\n這一刻正在發生：'+moment+'\n景別：'+choice('shot')+'\n畫面感覺：'+choice('imageMood')+'\n一致性：'+($('imgKeep').value.trim()||'維持人物、服裝與場景前後一致')+'\n\n請讓畫面重點集中、留白足夠，不要一次塞入多個事件。'+boundary;
+  $('imageFixes').innerHTML=['畫面太亂：把動作刪到只剩一個瞬間。','人物不一致：補「同一人物＋服裝＋場景」的正向描述。','畫面很像素材庫：補更具體的場景與互動，不只寫抽象形容詞。',medical?'醫療文字跑掉：回到來源內容，不讓模型自行補。':'若文字太多：把文字交給後製，不要求圖片模型塞滿文字。'].map(x=>'<li>'+x+'</li>').join('');
+  reveal('imageResult');
+});
+
+$('buildMotion').addEventListener('click',()=>{
+  const action=$('motAction').value.trim();showErr('motActionErr',!action);if(!action)return;
+  const actionCount=(action.match(/[，、；,;]/g)||[]).length+1;
+  const keep=$('motKeep').value.trim();
+  $('motionAudit').innerHTML=[
+    auditItem(actionCount<=2,actionCount<=2?'主要動作數量合理':'可能超過一個主要事件，建議拆鏡'),
+    auditItem(true,'鏡頭方向已選定'),
+    auditItem(!!keep,keep?'一致性條件已寫':'建議補上人物／服裝／場景一致性'),
+    auditItem(true,$('motSound').value.trim()?'已描述聲音／氛圍':'聲音未填，適合後續到剪映再處理')
+  ].join('');
+  $('motionPrompt').textContent='接續前一段畫面。\n\n下一個主要動作：'+action+'\n鏡頭與節奏：'+choice('camera')+( $('motEnv').value.trim()?'\n環境／光影：'+$('motEnv').value.trim():'')+( $('motSound').value.trim()?'\n聲音／氛圍：'+$('motSound').value.trim():'')+'\n一致性鎖定：'+(keep||'維持前一段的同一人物、服裝、場景與視角')+'\n\n只完成這一個主要動作，不加入新的支線事件。';
+  $('motionFixes').innerHTML=['動作太多：只留「下一步」；其他動作拆到下一鏡。','角色或場景跑掉：把一致性改成正向描述，不寫一長串「不要」。','節奏太快：把鏡頭改為固定或緩慢推近。','如果後續會進剪映配音：原生音訊不是必要條件。'].map(x=>'<li>'+x+'</li>').join('');
+  reveal('motionResult');
+});
+</script>
+</body>
+</html>
